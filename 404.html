@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Lunyx</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' fill='%23e8a23a'/%3E%3Cpath d='M20.5 8.5a9 9 0 1 0 5 15.6A10.5 10.5 0 0 1 20.5 8.5z' fill='%23111110'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bg:#111110;--card:#171716;--line:#2a2927;--ink:#ecebe8;--muted:#9a9893;--accent:#e8a23a;--ok:#5fb37a;--bad:#e0605a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",Inter,system-ui,-apple-system,sans-serif;display:grid;place-items:center;padding:24px}
+main{width:100%;max-width:440px;text-align:center}
+.brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:28px}
+.brand b{font-weight:600;letter-spacing:.32em;font-size:18px}
+.card{background:var(--card);border:1px solid var(--line);border-top:2px solid var(--accent);padding:36px 28px 30px}
+.icon{width:56px;height:56px;margin:0 auto 22px;border:1px solid var(--ok);display:grid;place-items:center}
+.icon.bad{border-color:var(--bad)}.icon.key{border-color:var(--accent)}
+h1{font-size:26px;line-height:1.15;font-weight:600;margin:0 0 12px}
+p{margin:0 auto;color:var(--muted);max-width:34ch}
+.steps{margin:26px 0 0;padding:16px 0 0;border-top:1px solid var(--line);text-align:left;color:var(--muted);font-size:15px;list-style:none}
+.steps li{display:flex;gap:12px;padding:6px 0}
+.steps span{flex:none;width:22px;height:22px;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;color:var(--ink)}
+.steps strong{color:var(--ink);font-weight:600}
+button{margin-top:22px;width:100%;padding:12px 16px;background:var(--accent);color:#111110;border:0;font:600 15px/1 inherit;font-family:inherit;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.hidden{display:none}
+.foot{margin-top:18px;font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.icon path{stroke-dasharray:40;stroke-dashoffset:40;animation:d .5s .15s ease-out forwards}@keyframes d{to{stroke-dashoffset:0}}}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand" aria-label="Lunyx">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" fill="var(--accent)"/><path d="M20.5 8.5a9 9 0 1 0 5 15.6A10.5 10.5 0 0 1 20.5 8.5z" fill="var(--bg)"/></svg>
+    <b>LUNYX</b>
+  </div>
+
+  <!-- E-mail confirmado (cadastro, troca de e-mail, link mágico) -->
+  <section class="card" id="ok">
+    <div class="icon"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 13.5l5.2 5L21 7.5" fill="none" stroke="var(--ok)" stroke-width="2.2" stroke-linecap="square"/></svg></div>
+    <h1 id="ok-title">E-mail confirmado</h1>
+    <p id="ok-text">Sua conta do Lunyx está ativa. Já pode fechar esta página.</p>
+    <ol class="steps">
+      <li><span>1</span>Volte para o Lunyx no computador.</li>
+      <li><span>2</span>Toque em <strong>&nbsp;Já confirmei&nbsp;</strong> ou entre com seu e-mail e senha.</li>
+    </ol>
+  </section>
+
+  <!-- Troca de senha: o app precisa do endereço desta página -->
+  <section class="card hidden" id="rec">
+    <div class="icon key"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="9" cy="13" r="4.5" fill="none" stroke="var(--accent)" stroke-width="2"/><path d="M13.5 13H22v4M18.5 13v3" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="square"/></svg></div>
+    <h1>Trocar a senha</h1>
+    <p>Link aceito. Agora termine a troca de senha no Lunyx.</p>
+    <button id="copy" type="button">Copiar link para o Lunyx</button>
+    <ol class="steps">
+      <li><span>1</span>Toque no botão acima para copiar.</li>
+      <li><span>2</span>No Lunyx, em <strong>&nbsp;Esqueci minha senha&nbsp;</strong>, use <strong>&nbsp;Colar link do e-mail&nbsp;</strong> e escolha a senha nova.</li>
+    </ol>
+  </section>
+
+  <!-- Link expirado ou inválido -->
+  <section class="card hidden" id="err">
+    <div class="icon bad"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M7 7l12 12M19 7L7 19" fill="none" stroke="var(--bad)" stroke-width="2.2" stroke-linecap="square"/></svg></div>
+    <h1>Link expirado</h1>
+    <p>Esse link já foi usado ou passou da validade. Peça um e-mail novo pelo Lunyx.</p>
+  </section>
+
+  <div class="foot">Lunyx Online</div>
+</main>
+<script>
+(function () {
+  function parse(s) {
+    var o = {};
+    (s || "").replace(/^[#?]/, "").split("&").forEach(function (p) {
+      if (!p) return;
+      var i = p.indexOf("="), k = i < 0 ? p : p.slice(0, i), v = i < 0 ? "" : p.slice(i + 1);
+      try { o[decodeURIComponent(k)] = decodeURIComponent(v.replace(/\+/g, " ")); } catch (e) {}
+    });
+    return o;
+  }
+  var h = parse(location.hash), q = parse(location.search);
+  var type = h.type || q.type || "";
+  function show(id) {
+    ["ok", "rec", "err"].forEach(function (x) { document.getElementById(x).classList.toggle("hidden", x !== id); });
+  }
+  function clean() { try { history.replaceState(null, "", location.pathname); } catch (e) {} }
+
+  if (h.error || h.error_code || q.error || q.error_code) { show("err"); clean(); return; }
+
+  if (type === "recovery" && h.access_token) {
+    show("rec");
+    var link = location.href;
+    var btn = document.getElementById("copy");
+    btn.addEventListener("click", function () {
+      function done() { btn.textContent = "Copiado! Cole no Lunyx"; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(done, fallback);
+      } else { fallback(); }
+      function fallback() {
+        var t = document.createElement("textarea"); t.value = link; document.body.appendChild(t); t.select();
+        try { document.execCommand("copy"); done(); } catch (e) {} document.body.removeChild(t);
+      }
+    });
+    return;
+  }
+
+  if (type === "email_change") {
+    document.getElementById("ok-title").textContent = "E-mail trocado";
+    document.getElementById("ok-text").textContent = "O novo e-mail da sua conta do Lunyx está confirmado. Já pode fechar esta página.";
+  }
+  show("ok");
+  clean();
+})();
+</script>
+</body>
+</html>
