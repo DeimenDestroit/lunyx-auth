@@ -93,6 +93,7 @@ button:hover{filter:brightness(1.08)}
   if (type === "recovery" && h.access_token) {
     show("rec");
     var link = location.href;
+    clean(); // tira o token da barra de endereço e do histórico; o botão usa a cópia em link
     var btn = document.getElementById("copy");
     btn.addEventListener("click", function () {
       function done() { btn.textContent = "Copiado! Cole no Lunyx"; }
