@@ -2,7 +2,7 @@
 
 Página estática para onde levam os links dos e-mails de conta do Lunyx: confirmação de
 cadastro, troca de e-mail e troca de senha. Está publicada pelo GitHub Pages em
-https://deimendestroit.github.io/lunyx-auth/ e configurada como Site URL no Supabase.
+https://ronaldpaiva-dev.github.io/lunyx-auth/ e configurada como Site URL no Supabase.
 
 A página lê o fragmento que o Supabase Auth coloca no endereço (`type`, `error`,
 `access_token`) e mostra uma de três telas:
