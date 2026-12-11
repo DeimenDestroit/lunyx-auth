@@ -15,4 +15,4 @@ Depois de ler o fragmento, a página o apaga da barra de endereço com `history.
 para o token não ficar no histórico. Não carrega nenhum script externo e manda
 `no-referrer`, então o token não sai da página por outro caminho.
 
-`404.html` é uma cópia de `index.html`, para qualquer caminho do site cair na mesma página.
+`404.html` é uma cópia de `index.html`, para qualquer caminho do site cair na mesma página. 
